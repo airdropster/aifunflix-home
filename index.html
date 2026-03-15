@@ -5,80 +5,500 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI FunFlix</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ── Reset & Base ─────────────────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-void:    #050507;
+      --bg-deep:    #0c0c14;
+      --bg-card:    rgba(255, 255, 255, 0.03);
+      --border-dim: rgba(255, 255, 255, 0.06);
+      --border-mid: rgba(255, 255, 255, 0.12);
+      --text-prime: #f0eeea;
+      --text-muted: rgba(240, 238, 234, 0.38);
+      --text-sub:   rgba(240, 238, 234, 0.55);
+      --accent-gold: #c9943a;
+      --accent-gold-glow: rgba(201, 148, 58, 0.18);
+      --accent-gold-bright: #e8b55a;
+      --accent-teal: #2eb8a0;
+      --accent-teal-glow: rgba(46, 184, 160, 0.14);
+      --accent-teal-bright: #50d4ba;
+      --brand-from: #d4a843;
+      --brand-to:   #3ab8a0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
       min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-prime);
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Deep Background ──────────────────────────────────────────── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% -10%, rgba(201, 148, 58, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 80% 110%, rgba(46, 184, 160, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(10, 10, 22, 0.95) 0%, var(--bg-void) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle noise overlay for premium texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout Shell ─────────────────────────────────────────────── */
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .main {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0a0a2e, #1a1a4e, #0a0a2e);
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+      gap: clamp(3rem, 6vw, 5rem);
     }
-    .container {
+
+    /* ── Header / Wordmark ────────────────────────────────────────── */
+    .header {
       text-align: center;
-      padding: 3rem;
-      max-width: 600px;
-      width: 90%;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    h1 {
-      font-size: 3rem;
-      letter-spacing: 0.3rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(90deg, #f0c, #0cf);
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-mid));
+    }
+
+    .eyebrow::after {
+      background: linear-gradient(90deg, var(--border-mid), transparent);
+    }
+
+    .wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      position: relative;
+      display: inline-block;
+
+      background: linear-gradient(
+        135deg,
+        var(--brand-from) 0%,
+        #f0e0a8 38%,
+        var(--brand-to) 100%
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .subtitle {
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 3rem;
-      font-size: 1.1rem;
+
+    /* Scanline shimmer on the wordmark */
+    .wordmark::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 80%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 100%;
+      animation: shimmer 4s ease-in-out infinite;
+      animation-delay: 1.2s;
     }
+
+    .tagline {
+      margin-top: 0.875rem;
+      font-size: clamp(0.8125rem, 2vw, 1rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+    }
+
+    /* ── Project Grid ─────────────────────────────────────────────── */
     .projects {
       display: grid;
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 760px;
     }
-    .project-link {
-      display: block;
-      padding: 1.5rem 2rem;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 0.75rem;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(10px);
-      color: #fff;
+
+    /* ── Project Card ─────────────────────────────────────────────── */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       text-decoration: none;
-      transition: all 0.2s ease;
+      color: inherit;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 2rem 1.875rem;
+      gap: 0;
+      transition:
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .project-link:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.3);
-      transform: translateY(-2px);
+
+    .card:nth-child(1) { animation-delay: 0.18s; }
+    .card:nth-child(2) { animation-delay: 0.28s; }
+
+    /* Per-card ambient glow layer */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
     }
-    .project-name {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
+
+    /* Animated border gradient on hover via pseudo */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(1rem + 1px);
+      padding: 1px;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
     }
-    .project-desc {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.5);
+
+    /* ── LUMINA card (gold) ─────────────────────────────────────── */
+    .card--lumina::before {
+      background: radial-gradient(ellipse 70% 60% at 30% 80%, var(--accent-gold-glow), transparent 70%);
+    }
+
+    .card--lumina::after {
+      background: linear-gradient(135deg, var(--accent-gold), transparent 60%, var(--accent-gold) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .card--lumina:hover {
+      border-color: rgba(201, 148, 58, 0.35);
+      box-shadow:
+        0 0 0 1px rgba(201, 148, 58, 0.12),
+        0 24px 64px -12px rgba(0, 0, 0, 0.7),
+        0 0 40px -8px rgba(201, 148, 58, 0.15);
+    }
+
+    .card--lumina:hover::before { opacity: 1; }
+    .card--lumina:hover::after  { opacity: 1; }
+
+    .card--lumina .card-icon { color: var(--accent-gold); }
+    .card--lumina .card-label { background: linear-gradient(90deg, var(--accent-gold-bright), #f5d08a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .card--lumina .card-badge { border-color: rgba(201, 148, 58, 0.3); color: var(--accent-gold); }
+
+    /* ── Demo card (teal) ───────────────────────────────────────── */
+    .card--demo::before {
+      background: radial-gradient(ellipse 70% 60% at 70% 20%, var(--accent-teal-glow), transparent 70%);
+    }
+
+    .card--demo::after {
+      background: linear-gradient(135deg, var(--accent-teal), transparent 60%, var(--accent-teal) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .card--demo:hover {
+      border-color: rgba(46, 184, 160, 0.3);
+      box-shadow:
+        0 0 0 1px rgba(46, 184, 160, 0.1),
+        0 24px 64px -12px rgba(0, 0, 0, 0.7),
+        0 0 40px -8px rgba(46, 184, 160, 0.12);
+    }
+
+    .card--demo:hover::before { opacity: 1; }
+    .card--demo:hover::after  { opacity: 1; }
+
+    .card--demo .card-icon { color: var(--accent-teal); }
+    .card--demo .card-label { background: linear-gradient(90deg, var(--accent-teal-bright), #8de8d8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .card--demo .card-badge { border-color: rgba(46, 184, 160, 0.25); color: var(--accent-teal); }
+
+    /* Hover lift */
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ── Card interior ─────────────────────────────────────────── */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover .card-icon {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .card-badge {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border: 1px solid;
+      border-radius: 100px;
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      background: transparent;
+    }
+
+    .card-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 4vw, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 0.625rem;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-top: 1.625rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-sub);
+      transition: color 0.25s ease;
+    }
+
+    .card:hover .card-footer {
+      color: var(--text-prime);
+    }
+
+    .card-footer svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover .card-footer svg {
+      transform: translateX(4px);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-dim), transparent);
+      margin: 1.375rem 0 0;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────── */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem 2rem 2rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.5;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+    }
+
+    /* Horizontal rule above footer */
+    .site-footer::before {
+      content: "";
+      display: block;
+      width: 3rem;
+      height: 1px;
+      background: var(--border-mid);
+      margin: 0 auto 1.25rem;
+    }
+
+    /* ── Animations ───────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      60%  { background-position: 200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ── Responsive ───────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.625rem 1.5rem;
+      }
+    }
+
+    /* ── Focus / Accessibility ─────────────────────────────────────── */
+    .card:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.4);
+      outline-offset: 3px;
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>AI FunFlix</h1>
-    <p class="subtitle">Projects & Games</p>
-    <div class="projects">
-      <a href="/lumina/" class="project-link">
-        <div class="project-name">LUMINA</div>
-        <div class="project-desc">Strategic card game with bot opponents</div>
-      </a>
-      <a href="/demo/" class="project-link">
-        <div class="project-name">Demo</div>
-        <div class="project-desc">Test project for path-based routing</div>
-      </a>
-    </div>
+  <div class="shell">
+    <main class="main">
+
+      <!-- Wordmark -->
+      <header class="header">
+        <div class="eyebrow">Private Portal</div>
+        <h1 class="wordmark" data-text="AI FunFlix">AI FunFlix</h1>
+        <p class="tagline">Projects &amp; Games</p>
+      </header>
+
+      <!-- Project Cards -->
+      <section class="projects" aria-label="Projects">
+
+        <!-- LUMINA -->
+        <a href="/lumina/" class="card card--lumina" aria-label="Open LUMINA — Strategic card game with bot opponents">
+          <div class="card-header">
+            <!-- Card / game icon -->
+            <svg class="card-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="6" width="18" height="24" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <rect x="10" y="2" width="18" height="24" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.45"/>
+              <path d="M9 14h8M9 18h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="13" cy="10" r="1.5" fill="currentColor"/>
+            </svg>
+            <span class="card-badge">Live</span>
+          </div>
+          <div class="card-label">LUMINA</div>
+          <div class="card-desc">Strategic card game with intelligent bot opponents. Build your deck, master the light.</div>
+          <div class="card-divider"></div>
+          <div class="card-footer">
+            Play now
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- Demo -->
+        <a href="/demo/" class="card card--demo" aria-label="Open Demo — Test project">
+          <div class="card-header">
+            <!-- Terminal / experiment icon -->
+            <svg class="card-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="5" width="26" height="22" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M3 11h26" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <path d="M9 17l4 3-4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 23h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="8" r="1" fill="currentColor" opacity="0.5"/>
+              <circle cx="12" cy="8" r="1" fill="currentColor" opacity="0.5"/>
+              <circle cx="16" cy="8" r="1" fill="currentColor" opacity="0.5"/>
+            </svg>
+            <span class="card-badge">Dev</span>
+          </div>
+          <div class="card-label">Demo</div>
+          <div class="card-desc">Experimental sandbox for testing features and routing patterns end-to-end.</div>
+          <div class="card-divider"></div>
+          <div class="card-footer">
+            Explore
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      AI FunFlix &mdash; Private
+    </footer>
   </div>
 </body>
 </html>
