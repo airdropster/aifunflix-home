@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI FunFlix</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a0a2e, #1a1a4e, #0a0a2e);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      text-align: center;
+      padding: 3rem;
+      max-width: 600px;
+      width: 90%;
+    }
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 0.3rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #f0c, #0cf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+    .projects {
+      display: grid;
+      gap: 1rem;
+    }
+    .project-link {
+      display: block;
+      padding: 1.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .project-link:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+    .project-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI FunFlix</h1>
+    <p class="subtitle">Projects & Games</p>
+    <div class="projects">
+      <a href="/lumina/" class="project-link">
+        <div class="project-name">LUMINA</div>
+        <div class="project-desc">Strategic card game with bot opponents</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
