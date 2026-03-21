@@ -172,7 +172,7 @@
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: 1.25rem;
       width: 100%;
-      max-width: 760px;
+      max-width: 1080px;
     }
 
     /* ── Project Card ─────────────────────────────────────────────── */
@@ -199,6 +199,35 @@
 
     .card:nth-child(1) { animation-delay: 0.18s; }
     .card:nth-child(2) { animation-delay: 0.28s; }
+    .card:nth-child(3) { animation-delay: 0.38s; }
+
+    /* ── EuroMillions card (gold-navy) ────────────────────────── */
+    .card--euro::before {
+      background: radial-gradient(ellipse 70% 60% at 50% 80%, rgba(201, 148, 58, 0.12), transparent 70%);
+    }
+
+    .card--euro::after {
+      background: linear-gradient(135deg, #C9A84C, transparent 60%, #F0C040 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .card--euro:hover {
+      border-color: rgba(201, 168, 76, 0.4);
+      box-shadow:
+        0 0 0 1px rgba(201, 168, 76, 0.15),
+        0 24px 64px -12px rgba(0, 0, 0, 0.7),
+        0 0 40px -8px rgba(201, 168, 76, 0.18);
+    }
+
+    .card--euro:hover::before { opacity: 1; }
+    .card--euro:hover::after  { opacity: 1; }
+
+    .card--euro .card-icon { color: #C9A84C; }
+    .card--euro .card-label { background: linear-gradient(90deg, #F0C040, #E8D5A3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .card--euro .card-badge { border-color: rgba(201, 168, 76, 0.35); color: #C9A84C; }
 
     /* Per-card ambient glow layer */
     .card::before {
@@ -460,6 +489,31 @@
           <div class="card-divider"></div>
           <div class="card-footer">
             Play now
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- EuroMillions -->
+        <a href="/euromillion/" class="card card--euro" aria-label="Open EuroMillions Predictor — ML-powered lottery predictions">
+          <div class="card-header">
+            <!-- Lottery / crystal ball icon -->
+            <svg class="card-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="14" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <circle cx="16" cy="14" r="4" stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <path d="M10 26h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 26l1.5-3.5h5L20 26" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <path d="M13.5 10.5l5 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+              <path d="M18.5 10.5l-5 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+            </svg>
+            <span class="card-badge">Live</span>
+          </div>
+          <div class="card-label">EuroMillions</div>
+          <div class="card-desc">ML-powered prediction tool with statistical analysis, 3D visualisation, and personal accuracy tracking.</div>
+          <div class="card-divider"></div>
+          <div class="card-footer">
+            Generate numbers
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
