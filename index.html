@@ -200,6 +200,7 @@
     .card:nth-child(1) { animation-delay: 0.18s; }
     .card:nth-child(2) { animation-delay: 0.28s; }
     .card:nth-child(3) { animation-delay: 0.38s; }
+    .card:nth-child(4) { animation-delay: 0.48s; }
 
     /* ── EuroMillions card (gold-navy) ────────────────────────── */
     .card--euro::before {
@@ -456,6 +457,15 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    :root { --accent-fb:#1877F2; --accent-fb-glow:rgba(24,119,242,0.14); --accent-fb-bright:#4d9bf5; }
+    .card--fb::before { background:radial-gradient(ellipse 70% 60% at 50% 80%,var(--accent-fb-glow),transparent 70%); }
+    .card--fb::after { background:linear-gradient(135deg,var(--accent-fb),transparent 60%,var(--accent-fb) 100%); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+    .card--fb:hover { border-color:rgba(24,119,242,0.35); box-shadow:0 0 0 1px rgba(24,119,242,0.12),0 24px 64px -12px rgba(0,0,0,0.7),0 0 40px -8px rgba(24,119,242,0.18); }
+    .card--fb:hover::before,.card--fb:hover::after { opacity:1; }
+    .card--fb .card-icon { color:var(--accent-fb); }
+    .card--fb .card-label { background:linear-gradient(90deg,var(--accent-fb-bright),#a8c8fa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .card--fb .card-badge { border-color:rgba(24,119,242,0.3); color:var(--accent-fb); }
   </style>
 </head>
 <body>
@@ -540,6 +550,30 @@
           <div class="card-divider"></div>
           <div class="card-footer">
             Explore
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+
+        <!-- Facebook Auto-Responder -->
+        <a href="/facebook/" class="card card--fb" aria-label="Open Facebook Auto-Responder">
+          <div class="card-header">
+            <svg class="card-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="5" width="26" height="22" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M3 12h26" stroke="currentColor" stroke-width="1.2" opacity="0.3"/>
+              <circle cx="10" cy="19" r="2" stroke="currentColor" stroke-width="1.3" fill="none"/>
+              <path d="M14 17h8M14 21h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M22 8l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+            </svg>
+            <span class="card-badge">Live</span>
+          </div>
+          <div class="card-label">FB Auto-Reply</div>
+          <div class="card-desc">AI bot that auto-responds to Facebook Page comments using GPT-4o-mini. Dashboard, logs &amp; webhook in one click.</div>
+          <div class="card-divider"></div>
+          <div class="card-footer">
+            Open dashboard
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
